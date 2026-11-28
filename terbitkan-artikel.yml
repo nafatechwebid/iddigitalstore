@@ -1,0 +1,24 @@
+name: Terbitkan artikel terjadwal
+on:
+  schedule:
+    - cron: "30 17 * * *"   # 00.30 WIB setiap hari
+  workflow_dispatch:
+  push:
+    paths:
+      - "artikel-sumber/**"
+      - "tools/**"
+      - ".github/workflows/terbitkan-artikel.yml"
+permissions:
+  contents: write
+jobs:
+  terbit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_artikel.py
+      - name: Simpan jika ada perubahan
+        run: |
+          git config user.name "artikel-bot"
+          git config user.email "artikel-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Terbitkan artikel terjadwal" && git push)
