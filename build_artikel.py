@@ -15,10 +15,24 @@ def esc(s): return html.escape(s, quote=True)
 def tgl(d):
     y, m, dd = d.split("-"); return f"{int(dd)} {BULAN[int(m)-1]} {y}"
 
+import urllib.request
+REVIEW_URL = "https://sdsxrlgkdmzyltbwkoif.supabase.co/functions/v1/telegram-review?approvals=1"
+def remote_review():
+    """Persetujuan dari bot Telegram. Jika gagal dihubungi, tidak ada yang dianggap disetujui dari sana."""
+    try:
+        with urllib.request.urlopen(REVIEW_URL, timeout=20) as r:
+            d = json.load(r)
+        return set(d.get("approved", [])), set(d.get("revision", []))
+    except Exception as e:
+        print("peringatan: persetujuan Telegram tidak terbaca:", e)
+        return set(), set()
+
 sched = json.load(open("artikel-sumber/jadwal.json"))
+ok_remote, revision = remote_review()
 pub = []
 for slug, s in sched.items():
-    if s.get("approved") is True and s["date"] <= today and os.path.exists(f"artikel-sumber/{slug}.json"):
+    approved = (s.get("approved") is True or slug in ok_remote) and slug not in revision
+    if approved and s["date"] <= today and os.path.exists(f"artikel-sumber/{slug}.json"):
         a = json.load(open(f"artikel-sumber/{slug}.json")); a["slug"] = slug; a["date"] = s["date"]; pub.append(a)
 pub.sort(key=lambda a: a["date"], reverse=True)
 
