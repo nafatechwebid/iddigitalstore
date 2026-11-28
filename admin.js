@@ -178,7 +178,7 @@
       el("div", { class: "h" }, el("div", {}, el("p", { class: "n" }, o.customers?.name || "-"), el("p", { class: "s" }, o.email)), el("div", {}, el("p", { class: "amt" }, rp(amt)), el("span", { class: `pill ${o.status}` }, { pending: "Menunggu", paid: "Lunas", failed: "Batal", expired: "Kedaluwarsa", refunded: "Refund" }[o.status] || o.status))),
       el("p", { class: "s" }, (o.items || []).map((i) => i.title).join(", ")),
       el("p", { class: "s" }, `Kode ${o.id} · dibuat ${fdt(o.created_at)}${o.paid_at ? " · lunas " + fdt(o.paid_at) : ""}`),
-      o.unique_code && o.status === "pending" ? el("p", { class: "s" }, `Cocokkan dengan mutasi: tepat ${rp(o.pay_amount)} (harga ${rp(o.gross_amount)} + kode ${o.unique_code})`) : "", acts);
+      o.status === "pending" && o.pay_method === "qris_manual" ? el("p", { class: "s" }, o.unique_code ? `Pesanan lama dengan kode unik: cocokkan tepat ${rp(o.pay_amount)}.` : `Cocokkan dengan uang masuk: ${rp(o.gross_amount)} dan nama pengirim.`) : "", acts);
   }
   async function act(e, action, o, q, body) {
     if (!confirm(q)) return;
