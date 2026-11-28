@@ -25,7 +25,7 @@
     <a href="#produk">Produk</a>
     <a href="#keunggulan">Keunggulan</a>
     <a href="#cara-beli">Cara beli</a>
-    <a href="#panduan">Artikel</a>
+    <!--ARTIKEL-NAV--><!--/ARTIKEL-NAV-->
     <a href="#faq">Pertanyaan</a>
     <a href="#/akun" data-nav="akun">Akun saya</a>
   </nav>
@@ -113,14 +113,7 @@
       </ol>
     </section>
 
-    <section class="guides" id="panduan" aria-labelledby="guides-title">
-      <div class="sec-head"><div><p class="eyebrow">Artikel</p><h2 id="guides-title">Siapkan Ramadhan dan Idul Fitri</h2></div><a class="guides-all" href="artikel/">Lihat semua artikel</a></div>
-      <ul class="guide-cards">
-        <li><a href="artikel/kalender-konten-ramadhan-2027"><span class="g-t">Kalender Konten Ramadhan 2027 untuk Jualan Online</span><span class="g-d">Jadwal posting dari sebelum Ramadhan sampai Idul Fitri.</span></a></li>
-        <li><a href="artikel/cara-membuat-desain-countdown-ramadhan"><span class="g-t">Cara Membuat Desain Countdown Ramadhan</span><span class="g-d">Ukuran, huruf, warna, dan jadwal posting untuk Stories.</span></a></li>
-        <li><a href="artikel/ide-ucapan-idul-fitri-untuk-pelanggan"><span class="g-t">Ide Ucapan Idul Fitri untuk Pelanggan</span><span class="g-d">Contoh kalimat dan tips desain yang rapi.</span></a></li>
-      </ul>
-    </section>
+    <!--ARTIKEL-SEC--><!--/ARTIKEL-SEC-->
 
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div>
@@ -160,7 +153,7 @@
   <div class="foot-top">
     <div><a class="logo logo-light" href="#/">nafa<span>digital</span></a><p>Produk digital praktis untuk membantu Anda bekerja lebih cerdas dan tumbuh lebih cepat.</p></div>
     <div class="foot-links">
-      <div><b>Belanja</b><a href="#produk">Semua produk</a><a href="#cara-beli">Cara membeli</a><a href="#panduan">Artikel</a><a href="#faq">Pertanyaan umum</a><a href="#/akun">Akun saya</a></div>
+      <div><b>Belanja</b><a href="#produk">Semua produk</a><a href="#cara-beli">Cara membeli</a><!--ARTIKEL-FOOT--><!--/ARTIKEL-FOOT--><a href="#faq">Pertanyaan umum</a><a href="#/akun">Akun saya</a></div>
       <div><b>Informasi</b><a href="syarat">Syarat &amp; ketentuan</a><a href="refund">Kebijakan refund</a><a href="privasi">Kebijakan privasi</a><a href="https://wa.me/6285290078889?text=Halo%20Nafa%20Digital%2C%20saya%20butuh%20bantuan" target="_blank" rel="noopener">Chat WhatsApp</a></div>
     </div>
   </div>
@@ -186,13 +179,13 @@
 <dialog id="qris" class="modal qris" aria-labelledby="qTitle">
   <form method="dialog" class="x-row"><button class="x" aria-label="Tutup">×</button></form>
   <h2 id="qTitle">Bayar dengan QRIS</h2>
-  <p class="q-amount-label">Nominal yang harus dibayar</p>
+  <p class="q-amount-label">Ketik nominal ini saat membayar</p>
   <p class="q-amount" id="qAmount"></p>
-  <p class="q-code" id="qCode"></p>
-  <div class="q-box"><div id="qImg" role="img" aria-label="Kode QRIS pembayaran"></div><p id="qMerchant">NAFATECHID SMG PRODIG</p></div>
+  <p class="q-code">Setelah scan, kolom nominal di aplikasi masih kosong. Isi sendiri dengan angka di atas, <strong>tepat</strong> tanpa lebih atau kurang.</p>
+  <div class="q-box"><img src="qris.jpg" width="360" alt="Kode QRIS Nafatechid SMG Prodig" decoding="async"></div>
   <ol class="q-steps">
     <li>Buka aplikasi bank atau e-wallet, lalu pilih bayar dengan scan QR.</li>
-    <li>Scan kode di atas. Nominal sudah terisi, pastikan sama dengan angka di atas.</li>
+    <li>Scan kode di atas, lalu ketik nominal sesuai angka di bagian atas halaman ini.</li>
     <li>Setelah berhasil, tekan tombol WhatsApp di bawah dan kirim bukti pembayaran.</li>
   </ol>
   <a class="btn btn-coral wide" id="qWa" target="_blank" rel="noopener">Konfirmasi lewat WhatsApp</a>
@@ -230,7 +223,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="config.js"></script>
-<script src="qrcode.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>
