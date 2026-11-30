@@ -229,7 +229,7 @@
     const items = (d.products || []).map((p) => productItem(p));
     lib.replaceChildren(pass, guide(),
       el("div", { class: "panel" }, el("h2", {}, "Produk saya"),
-        items.length ? el("ul", { class: "lib" }, items) : el("p", {}, "Belum ada produk di akun ini. Jika baru membayar, tunggu beberapa detik lalu muat ulang halaman."),
+        items.length ? el("ul", { class: "lib" }, items) : el("p", {}, "Belum ada produk di akun ini. Jika baru membayar, produk muncul setelah pembayaran dikonfirmasi admin. Jika lebih dari 1 jam belum muncul, hubungi kami lewat WhatsApp 0852-9007-8889."),
         el("button", { class: "open", type: "button", onclick: () => { sess.clear(); renderAuth(); } }, "Keluar dari akun")));
   }
   const sizeOf = (f) => (f.size ? ` (${Number(f.size) >= 1048576 ? (Number(f.size) / 1048576).toFixed(0) + " MB" : Math.max(1, Math.round(Number(f.size) / 1024)) + " KB"})` : "");
