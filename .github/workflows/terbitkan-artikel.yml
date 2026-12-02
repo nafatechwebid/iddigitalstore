@@ -1,7 +1,10 @@
 name: Terbitkan artikel terjadwal
 on:
   schedule:
-    - cron: "30 17 * * *"   # 00.30 WIB setiap hari
+    - cron: "30 17 * * *"   # 00.30 WIB
+    - cron: "15 21 * * *"   # 04.15 WIB (cadangan)
+    - cron: "45 0 * * *"    # 07.45 WIB (cadangan)
+    - cron: "0 5 * * *"     # 12.00 WIB (cadangan)
   workflow_dispatch:
   push:
     paths:
